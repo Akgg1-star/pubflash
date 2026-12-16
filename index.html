@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PubFlash : ta pub vidéo en 3 minutes</title>
+<meta name="description" content="Pour ton maquis, ton salon, ta boutique ou ta sono : crée une pub vidéo verticale et partage-la sur WhatsApp et TikTok.">
+<meta name="theme-color" content="#FFC933">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sun: #FFC933;
+    --sun-soft: #FFF3CC;
+    --indigo: #1E1B5C;
+    --coral: #FF5A3C;
+    --wa: #1FAF54;
+    --paper: #FFFDF6;
+    --ink: #1E1B5C;
+    --font: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+
+  /* En-tête */
+  .top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 20px; background: var(--sun);
+  }
+  .logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; text-decoration: none; }
+  .logo span { color: var(--coral); }
+  .btn-login {
+    min-height: 48px; padding: 0 20px; border: 2px solid var(--indigo); border-radius: 999px;
+    background: transparent; color: var(--indigo); font: 600 1rem var(--font); cursor: pointer;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--sun);
+    padding: 28px 20px 56px;
+    display: grid; gap: 36px;
+    max-width: none;
+  }
+  .hero-text { max-width: 34rem; }
+  h1 {
+    margin: 0 0 16px;
+    font-size: clamp(2.5rem, 11vw, 4.5rem);
+    line-height: 0.98; letter-spacing: -0.035em; font-weight: 800;
+  }
+  .sub { margin: 0 0 28px; font-size: 1.2rem; max-width: 30rem; }
+  .btn-main {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 56px; padding: 0 30px; border: 0; border-radius: 999px;
+    background: var(--indigo); color: #fff; font: 800 1.15rem var(--font);
+    text-decoration: none; cursor: pointer; width: 100%; max-width: 22rem;
+  }
+  .btn-main:hover { background: #2c2890; }
+  .note { margin: 12px 0 0; font-size: .95rem; }
+
+  /* Maquette vidéo 9:16 : l'élément mémorable */
+  .phone {
+    justify-self: center; position: relative;
+    width: min(230px, 62vw); aspect-ratio: 9 / 16;
+    background: var(--indigo); border-radius: 28px; padding: 10px;
+    box-shadow: 10px 10px 0 var(--coral);
+    transform: rotate(3deg);
+  }
+  .screen {
+    position: relative; width: 100%; height: 100%; border-radius: 20px; overflow: hidden;
+    background: linear-gradient(160deg, #3a2fb8 0%, #7a2fb8 55%, #ff5a3c 100%);
+    color: #fff; display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 16px;
+  }
+  .screen .flash {
+    position: absolute; inset: 0; background: #fff; opacity: 0;
+    animation: flash 4s ease-out 1s infinite;
+  }
+  .screen .tag {
+    position: absolute; top: 14px; left: 14px; background: var(--sun); color: var(--indigo);
+    font-weight: 800; font-size: .8rem; padding: 4px 10px; border-radius: 999px;
+  }
+  .screen .name { font-weight: 800; font-size: 1.5rem; line-height: 1.05; margin: 0 0 6px; }
+  .screen .offer { margin: 0 0 12px; font-size: .95rem; }
+  .screen .call {
+    background: var(--wa); border-radius: 999px; padding: 8px 12px;
+    font-weight: 600; font-size: .85rem; text-align: center;
+  }
+  @keyframes flash { 0% { opacity: .9; } 18% { opacity: 0; } 100% { opacity: 0; } }
+
+  /* Sections */
+  section.block { padding: 56px 20px; }
+  h2 { margin: 0 0 28px; font-size: clamp(1.8rem, 6vw, 2.5rem); line-height: 1.05; letter-spacing: -0.025em; font-weight: 800; }
+  .inner { max-width: 62rem; margin: 0 auto; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+  .steps li { display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start; }
+  .num {
+    width: 56px; height: 56px; border-radius: 50%; background: var(--coral); color: #fff;
+    display: grid; place-items: center; font-weight: 800; font-size: 1.5rem;
+  }
+  .steps h3 { margin: 4px 0 2px; font-size: 1.25rem; }
+  .steps p { margin: 0; }
+
+  .examples { background: var(--sun-soft); }
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ex {
+    aspect-ratio: 9 / 16; border: 3px dashed var(--indigo); border-radius: 16px;
+    display: grid; place-items: center; text-align: center; padding: 8px;
+    font-weight: 600; font-size: .85rem; background: var(--paper);
+  }
+  .hint { margin: 18px 0 0; font-size: .95rem; }
+
+  .cta-end { background: var(--indigo); color: #fff; text-align: center; }
+  .cta-end h2 { margin-bottom: 20px; }
+  .cta-end .btn-main { background: var(--sun); color: var(--indigo); }
+  .cta-end .btn-main:hover { background: #ffd966; }
+
+  footer { padding: 28px 20px 40px; text-align: center; background: var(--indigo); color: #fff; border-top: 1px solid rgba(255,255,255,.2); }
+  footer p { margin: 0 0 14px; }
+  .wa-link {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px;
+    border-radius: 999px; background: var(--wa); color: #fff; font-weight: 600; text-decoration: none;
+  }
+
+  @media (min-width: 760px) {
+    .top { padding: 16px 48px; }
+    .hero { grid-template-columns: 1.2fr 1fr; align-items: center; padding: 56px 48px 72px; gap: 48px; }
+    .btn-main { width: auto; }
+    .steps { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .steps li { grid-template-columns: 1fr; }
+    section.block { padding: 80px 48px; }
+    .grid { gap: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .screen .flash { animation: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#">Pub<span>Flash</span></a>
+  <!-- Le bouton de connexion n'a pas encore de fonction (tâche 2 : connexion par numéro) -->
+  <button class="btn-login" type="button">Se connecter</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Ta pub vidéo en 3 minutes</h1>
+      <p class="sub">Pour ton maquis, ton salon, ta boutique ou ta sono. Partage-la sur WhatsApp et TikTok.</p>
+      <!-- Pour l'instant, le bouton ouvre WhatsApp. Remplace le numéro dans le lien (indicatif 225 + numéro, sans espace ni +). -->
+      <a class="btn-main" href="https://wa.me/225XXXXXXXXXX?text=Bonjour%2C%20je%20veux%20ma%20pub%20gratuite%20PubFlash" id="cta">Créer ma pub gratuite</a>
+      <p class="note">1 pub gratuite pour essayer. Pas de carte bancaire.</p>
+    </div>
+
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <span class="tag">PubFlash</span>
+        <div class="flash"></div>
+        <p class="name">Chez Mama Awa</p>
+        <p class="offer">-20 % ce week-end</p>
+        <div class="call">Appelle-nous sur WhatsApp</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="inner">
+      <h2>Comment ça marche</h2>
+      <ol class="steps">
+        <li>
+          <span class="num">1</span>
+          <div><h3>Tu réponds à quelques questions</h3><p>Ton activité, ton nom, ton offre et tes contacts.</p></div>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <div><h3>Tu ajoutes tes photos</h3><p>Prends-les avec ton téléphone, de 1 à 6 photos.</p></div>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <div><h3>Tu reçois ta pub et tu la partages</h3><p>Une vidéo verticale prête pour WhatsApp, TikTok et Facebook.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block examples">
+    <div class="inner">
+      <h2>Exemples</h2>
+      <div class="grid">
+        <div class="ex">Ta vidéo ici</div>
+        <div class="ex">Ta vidéo ici</div>
+        <div class="ex">Ta vidéo ici</div>
+      </div>
+      <p class="hint">Remplace ces 3 cadres par tes vidéos réalisées (voir le commentaire dans le fichier).</p>
+      <!-- Pour ajouter une vidéo : remplace un <div class="ex"> par
+           <video class="ex" src="ma-video.mp4" controls playsinline preload="metadata"></video> -->
+    </div>
+  </section>
+
+  <section class="block cta-end">
+    <div class="inner">
+      <h2>Ton commerce mérite d'être vu</h2>
+      <a class="btn-main" href="https://wa.me/225XXXXXXXXXX?text=Bonjour%2C%20je%20veux%20ma%20pub%20gratuite%20PubFlash">Créer ma pub gratuite</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>PubFlash, ta pub vidéo en 3 minutes</p>
+  <!-- Remplace XXXXXXXXXX par ton numéro WhatsApp -->
+  <a class="wa-link" href="https://wa.me/225XXXXXXXXXX">Écrire au support sur WhatsApp</a>
+</footer>
+
+</body>
+</html>
