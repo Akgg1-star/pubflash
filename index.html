@@ -113,7 +113,15 @@
   .steps p { margin: 0; }
 
   .examples { background: var(--sun-soft); }
-  .grid { display: grid; gap: 18px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card { margin: 0; }
+  .card figcaption { margin-top: 8px; font-size: .9rem; font-weight: 600; line-height: 1.3; }
+  .ex-video {
+    display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover;
+    border: 3px solid var(--indigo); border-radius: 16px; background: #000;
+  }
+  a.ex { text-decoration: none; color: var(--indigo); }
+  a.ex:hover { background: var(--sun); }
   .ex {
     aspect-ratio: 9 / 16; border: 3px dashed var(--indigo); border-radius: 16px;
     display: grid; place-items: center; text-align: center; padding: 8px;
@@ -140,7 +148,7 @@
     .steps { grid-template-columns: repeat(3, 1fr); gap: 32px; }
     .steps li { grid-template-columns: 1fr; }
     section.block { padding: 80px 48px; }
-    .grid { gap: 28px; }
+    .grid { gap: 28px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (prefers-reduced-motion: reduce) { .screen .flash { animation: none; } html { scroll-behavior: auto; } }
 </style>
@@ -198,13 +206,20 @@
     <div class="inner">
       <h2>Exemples</h2>
       <div class="grid">
-        <div class="ex">Ta vidéo ici</div>
-        <div class="ex">Ta vidéo ici</div>
-        <div class="ex">Ta vidéo ici</div>
+        <figure class="card">
+          <video class="ex-video" src="exemple1.mp4#t=0.1" controls playsinline preload="metadata"></video>
+          <figcaption>AGG Création Visuelle<br>Vidéo promotionnelle</figcaption>
+        </figure>
+        <figure class="card">
+          <video class="ex-video" src="exemple2.mp4#t=0.1" controls playsinline preload="metadata"></video>
+          <figcaption>BAZ SONO<br>Animation et événementiel</figcaption>
+        </figure>
+        <figure class="card">
+          <a class="ex" href="https://wa.me/2250141730327?text=Bonjour%2C%20je%20veux%20ma%20pub%20gratuite%20PubFlash">Ta vidéo ici.<br>Demande-la gratuitement</a>
+          <figcaption>Ton commerce</figcaption>
+        </figure>
       </div>
-      <p class="hint">Remplace ces 3 cadres par tes vidéos réalisées (voir le commentaire dans le fichier).</p>
-      <!-- Pour ajouter une vidéo : remplace un <div class="ex"> par
-           <video class="ex" src="ma-video.mp4" controls playsinline preload="metadata"></video> -->
+      <p class="hint">Touche une vidéo pour la regarder.</p>
     </div>
   </section>
 
