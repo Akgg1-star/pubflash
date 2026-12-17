@@ -121,7 +121,7 @@
     border: 3px solid var(--indigo); border-radius: 16px; background: #000;
   }
   a.ex { text-decoration: none; color: var(--indigo); }
-  a.ex:hover { background: var(--sun); }
+  a.ex:hover { background: #ffd966; }
   .ex {
     aspect-ratio: 9 / 16; border: 3px dashed var(--indigo); border-radius: 16px;
     display: grid; place-items: center; text-align: center; padding: 8px;
@@ -149,6 +149,18 @@
     .steps li { grid-template-columns: 1fr; }
     section.block { padding: 80px 48px; }
     .grid { gap: 28px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  /* Cadre d'appel à l'action (3e carte) */
+  a.ex {
+    background: var(--sun); border: 3px solid var(--indigo); padding: 16px;
+    font-size: 1.35rem; font-weight: 800; line-height: 1.2;
+  }
+  a.ex small { display: block; margin-top: 10px; font-size: 1rem; font-weight: 600; }
+  .card-cta { grid-column: 1 / -1; }
+  .card-cta a.ex { aspect-ratio: auto; min-height: 150px; }
+  @media (min-width: 760px) {
+    .card-cta { grid-column: auto; }
+    .card-cta a.ex { aspect-ratio: 9 / 16; }
   }
   @media (prefers-reduced-motion: reduce) { .screen .flash { animation: none; } html { scroll-behavior: auto; } }
 </style>
@@ -214,8 +226,8 @@
           <video class="ex-video" src="exemple2.mp4#t=0.1" controls playsinline preload="metadata"></video>
           <figcaption>BAZ SONO<br>Animation et événementiel</figcaption>
         </figure>
-        <figure class="card">
-          <a class="ex" href="https://wa.me/2250141730327?text=Bonjour%2C%20je%20veux%20ma%20pub%20gratuite%20PubFlash">Ta vidéo ici.<br>Demande-la gratuitement</a>
+        <figure class="card card-cta">
+          <a class="ex" href="https://wa.me/2250141730327?text=Bonjour%2C%20je%20veux%20ma%20pub%20gratuite%20PubFlash">Ta vidéo ici ?<small>Touche pour demander ta pub gratuite sur WhatsApp</small></a>
           <figcaption>Ton commerce</figcaption>
         </figure>
       </div>
